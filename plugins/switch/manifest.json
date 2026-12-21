@@ -1,0 +1,13 @@
+{
+  "id": "lab.switch",
+  "name": "开关控制器",
+  "description": "切换测试开关并校验结果",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "entry": "main.mjs",
+  "origins": ["ccc://lab"],
+  "permissions": ["page.read", "page.write"],
+  "commands": [
+    {"id":"lab.switch.toggle","title":"切换开关","effect":"write","shortcut":"Ctrl+Shift+2"}
+  ]
+}

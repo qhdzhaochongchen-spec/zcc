@@ -1,0 +1,23 @@
+{
+  "name": "zz-open-workbench",
+  "version": "0.7.22",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "vue-tsc --noEmit",
+    "test": "powershell -NoProfile -File native-webview2/build.ps1 -Shell -Test",
+    "build": "powershell -NoProfile -File native-webview2/build.ps1 -Shell"
+  },
+  "devDependencies": {
+    "vue": "3.5.47",
+    "lucide-vue-next": "0.577.0",
+    "@vitejs/plugin-vue": "6.1.1",
+    "vite": "8.4.1",
+    "vue-tsc": "3.4.0",
+    "typescript": "5.9.3",
+    "@types/node": "24.19.4",
+    "playwright-core": "1.65.2",
+    "pngjs": "7.0.0",
+    "idb-keyval": "6.2.2"
+  }
+}

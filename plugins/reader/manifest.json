@@ -1,0 +1,13 @@
+{
+  "id": "lab.reader",
+  "name": "状态读取器",
+  "description": "读取开关状态和切换次数",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "entry": "main.mjs",
+  "origins": ["ccc://lab"],
+  "permissions": ["page.read"],
+  "commands": [
+    {"id":"lab.reader.read","title":"读取状态","effect":"read","shortcut":"Ctrl+Shift+1"}
+  ]
+}

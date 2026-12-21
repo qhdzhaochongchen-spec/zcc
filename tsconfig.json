@@ -1,0 +1,59 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "allowJs": true,
+    "skipLibCheck": true,
+    "types": [
+      "node",
+      "vite/client"
+    ],
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ]
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.vue",
+    "native-webview2/shell/*.ts"
+  ],
+  "exclude": [
+    "src/explain-rules.ts",
+    "src/interactions.ts",
+    "src/live-overview.ts",
+    "src/live-platforms.ts",
+    "src/live-reports.ts",
+    "src/live-tasks.ts",
+    "src/proof.ts",
+    "src/shelf-items.ts",
+    "src/shelf-submit.ts",
+    "src/wave-report.ts",
+    "src/wechat-*.ts",
+    "src/main/shelf.ts",
+    "src/renderer/BuyinPanel.vue",
+    "src/renderer/CombinationPanel.vue",
+    "src/renderer/CompassPanel.vue",
+    "src/renderer/Dashboard*.vue",
+    "src/renderer/ExplainPanel.vue",
+    "src/renderer/ExtraSalesEditor.vue",
+    "src/renderer/InteractionPanel.vue",
+    "src/renderer/LiveConsole.vue",
+    "src/renderer/MultiSalesTable.vue",
+    "src/renderer/PreheatPanel.vue",
+    "src/renderer/ProofPanel.vue",
+    "src/renderer/ReportExport.vue",
+    "src/renderer/ShortVideoPanel.vue",
+    "src/renderer/ShelfPanel.vue",
+    "src/renderer/TrafficChannelPanel.vue",
+    "src/renderer/WarehousePanel.vue",
+    "src/renderer/Wave*.vue",
+    "src/renderer/Wechat*.vue",
+    "src/renderer/PitchTargets.vue",
+    "src/renderer/session-archive.ts",
+    "native-webview2/legacy-z-20.6.19"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "apiVersion": 1,
+  "id": "lab.page-title",
+  "name": "网页标题与截图",
+  "version": "1.0.0",
+  "origin": "ccc://lab",
+  "permissions": [
+    "page.read"
+  ],
+  "fields": [
+    {
+      "label": "网页标题",
+      "type": "title",
+      "value": ""
+    }
+  ]
+}

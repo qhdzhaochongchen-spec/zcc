@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>插件测试页</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f7fa;
+      color: #1b2b41;
+      font:
+        14px 'Microsoft YaHei',
+        sans-serif;
+    }
+    main {
+      margin: clamp(32px, 8vh, 88px) auto;
+      width: min(84%, 750px);
+    }
+    small {
+      font: 600 11px Arial;
+      letter-spacing: 2px;
+      color: #2464ce;
+    }
+    h1 {
+      font-size: clamp(24px, 3.6vw, 36px);
+      margin: 14px 0 8px;
+      letter-spacing: -1px;
+    }
+    p {
+      color: #65768e;
+      line-height: 1.7;
+      margin: 5px 0;
+    }
+    section {
+      background: white;
+      border: 1px solid #dde4ed;
+      border-radius: 16px;
+      padding: clamp(16px, 3vw, 32px);
+      margin: 28px 0 18px;
+      box-shadow: 0 6px 20px #243c5d06;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 0 0 6px;
+    }
+    button {
+      border: none;
+      cursor: pointer;
+    }
+    #toggle {
+      background: #aab6c7;
+      border-radius: 30px;
+      padding: 4px;
+      width: 56px;
+      flex: none;
+      transition: 0.2s;
+    }
+    #toggle:before {
+      display: block;
+      content: '';
+      border-radius: 100%;
+      background: white;
+      width: 24px;
+      height: 24px;
+      box-shadow: 0 2px 5px #0002;
+      transition: 0.2s;
+    }
+    #toggle[aria-checked='true'] {
+      background: #16765c;
+    }
+    #toggle[aria-checked='true']:before {
+      transform: translateX(24px);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid #e7ecf2;
+    }
+    strong {
+      display: block;
+      font-size: 28px;
+      margin-top: 8px;
+    }
+    #status.on {
+      color: #16765c;
+    }
+    #reset {
+      background: none;
+      color: #3569bd;
+      padding: 0;
+      font-size: 13px;
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #738299;
+      font-size: 13px;
+    }
+  </style>
+  <main>
+    <h1>插件测试页</h1>
+    <section>
+      <div class="row">
+        <div>
+          <h2>测试开关</h2>
+        </div>
+        <button id="toggle" role="switch" aria-label="测试开关"></button>
+      </div>
+      <div class="grid">
+        <div>
+          <p>当前状态</p>
+          <strong id="status"></strong>
+        </div>
+        <div>
+          <p>切换次数</p>
+          <strong id="count"></strong>
+        </div>
+      </div>
+    </section>
+    <footer><button id="reset">重置测试数据</button></footer>
+  </main>
+  <script>
+    const toggle = document.querySelector('#toggle')
+    const storageKey = 'count' + location.hash
+    function current() {
+      return Number(localStorage.getItem(storageKey) || 0)
+    }
+    function draw() {
+      const count = current()
+      const active = count % 2 === 1
+      toggle.setAttribute('aria-checked', String(active))
+      document.querySelector('#status').textContent = active ? '已开启' : '已关闭'
+      document.querySelector('#status').className = active ? 'on' : ''
+      document.querySelector('#count').textContent = count
+    }
+    function save(n) {
+      localStorage.setItem(storageKey, String(n))
+      draw()
+    }
+    toggle.onclick = () => save(current() + 1)
+    document.querySelector('#reset').onclick = () => save(0)
+    window.onstorage = draw
+    draw()
+  </script>
+</html>

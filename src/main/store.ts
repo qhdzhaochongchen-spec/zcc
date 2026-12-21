@@ -1,0 +1,1 @@
+export type Store=typeof import('../../native-webview2/shell/tabs').store & {start(title:string,target:string,effect:string,command:string,version:string):number;update(id:number,state:string,result?:string):void}
